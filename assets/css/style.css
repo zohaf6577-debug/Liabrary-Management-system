@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Library Management System - University of Chakwal
+   Academic & Calm Theme
+   Primary: #1E3A8A | Accent Teal: #0D9488 | Canvas: #F8FAFC
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-blue: #1E3A8A;
+    --primary-blue-dark: #172554;
+    --primary-blue-light: #3B82F6;
+    --primary-blue-soft: #EFF6FF;
+
+    --accent-teal: #0D9488;
+    --accent-teal-dark: #0f766e;
+    --accent-teal-light: #14b8a6;
+    --accent-teal-soft: #F0FDFA;
+
+    --bg-canvas: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border-color: #E2E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+
+    --sidebar-width: 260px;
+    --topbar-height: 64px;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--primary-blue-dark);
+}
+
+/* ==========================================================================
+   Utility Classes & Button Styling
+   ========================================================================== */
+.btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    font-weight: 500;
+    padding: 0.5rem 1.15rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-blue-dark);
+    border-color: var(--primary-blue-dark);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+}
+
+.btn-teal {
+    background-color: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: #ffffff;
+    font-weight: 500;
+    padding: 0.5rem 1.15rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease-in-out;
+}
+.btn-teal:hover, .btn-teal:focus {
+    background-color: var(--accent-teal-dark);
+    border-color: var(--accent-teal-dark);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+.btn-outline-primary {
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+.bg-primary-soft { background-color: var(--primary-blue-soft) !important; color: var(--primary-blue); }
+.bg-teal-soft { background-color: var(--accent-teal-soft) !important; color: var(--accent-teal-dark); }
+.bg-canvas { background-color: var(--bg-canvas) !important; }
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   App Layout (Sidebar + Main Content + Topbar)
+   ========================================================================== */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.app-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--primary-blue-dark);
+    color: #ffffff;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1030;
+    transition: all 0.3s ease;
+}
+
+.sidebar-brand {
+    padding: 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+    color: #ffffff;
+}
+.sidebar-brand:hover {
+    color: #ffffff;
+}
+.sidebar-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 2px;
+}
+.brand-text h6 {
+    color: #ffffff;
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.brand-text small {
+    color: #93c5fd;
+    font-size: 0.75rem;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 1rem 0.75rem;
+    margin: 0;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+.menu-heading {
+    color: #93c5fd;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 0.75rem 0.25rem 0.75rem;
+}
+.sidebar-menu .nav-item {
+    margin-bottom: 0.25rem;
+}
+.sidebar-menu .nav-link {
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+}
+.sidebar-menu .nav-link i {
+    font-size: 1.15rem;
+    width: 24px;
+    text-align: center;
+}
+.sidebar-menu .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.sidebar-menu .nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--accent-teal), #0f766e);
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.35);
+}
+
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.app-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--bg-canvas);
+}
+
+.app-topbar {
+    height: var(--topbar-height);
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.app-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.app-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Stat KPI Cards
+   ========================================================================== */
+.stat-card {
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-color);
+    padding: 1.25rem;
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 0;
+}
+.stat-label {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.25rem;
+}
+
+/* ==========================================================================
+   Tables & Badges
+   ========================================================================== */
+.table-custom {
+    width: 100%;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+.table-custom thead th {
+    background-color: #f1f5f9;
+    color: var(--text-secondary);
+    font-size: 0.775rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.table-custom tbody td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+.table-custom tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.badge {
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Login Portal
+   ========================================================================== */
+.login-body {
+    background: radial-gradient(circle at 10% 20%, rgb(239, 246, 255) 0%, rgb(248, 250, 252) 90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+.login-card {
+    max-width: 450px;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    overflow: hidden;
+}
+.login-header {
+    background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue));
+    color: #ffffff;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+.login-logo {
+    width: 80px;
+    height: 80px;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Responsive Sidebar Drawer
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -100%;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+    .app-sidebar.show {
+        left: 0;
+    }
+    .sidebar-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1025;
+        display: none;
+    }
+    .sidebar-backdrop.show {
+        display: block;
+    }
+}
+
+/* ==========================================================================
+   Print-Friendly Styles
+   ========================================================================== */
+@media print {
+    .app-sidebar,
+    .app-topbar,
+    .app-footer,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+    body, .app-main, .app-content {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid #1E3A8A;
+        padding-bottom: 1rem;
+    }
+}
+.print-header {
+    display: none;
+}
